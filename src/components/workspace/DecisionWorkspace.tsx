@@ -26,6 +26,7 @@ import {
   Tooltip as RechartsTooltip,
   ResponsiveContainer,
   ReferenceLine,
+  Cell,
 } from "recharts";
 
 import { useWorkspaceStore } from "../../store/workspaceStore";
@@ -449,12 +450,12 @@ export function DecisionWorkspace({ asset }: Props) {
                                   />
                                   <Bar
                                     dataKey="incoming"
-                                    fill="var(--color-primary)"
+                                    fill="#3b82f6"
                                     radius={[4, 4, 0, 0]}
                                   />
                                   <Bar
                                     dataKey="outgoing"
-                                    fill="var(--color-destructive)"
+                                    fill="#ef4444"
                                     radius={[0, 0, 4, 4]}
                                   />
                                   <ReferenceLine y={0} stroke="#00000015" />
@@ -466,14 +467,42 @@ export function DecisionWorkspace({ asset }: Props) {
                             value="sensitivity"
                             className="m-0 h-full focus-visible:outline-none"
                           >
-                            <div className="h-full w-full rounded-xl bg-[#FAFAFA] border border-border/30 flex items-center justify-center p-6 text-muted-foreground text-sm flex-col gap-2 relative">
+                            <div className="h-full w-full rounded-xl flex items-center justify-center border border-border/30 bg-[#FAFAFA] p-6 relative">
                               {loading && (
                                 <div className="absolute inset-0 z-10 bg-background/50 backdrop-blur-sm flex items-center justify-center">
                                   <Cpu className="w-6 h-6 animate-spin text-primary" />
                                 </div>
                               )}
-                              <Activity className="w-8 h-8 opacity-20" />
-                              <span>图表渲染中 (Sensitivity Curve)</span>
+                              <ResponsiveContainer width="100%" height="100%" minHeight={200}>
+                                <BarChart
+                                  data={[
+                                    { factor: "回收率 -10%", npvChange: -15 },
+                                    { factor: "回收率 -5%", npvChange: -8 },
+                                    { factor: "基准 (Base)", npvChange: 0 },
+                                    { factor: "回收率 +5%", npvChange: 7 },
+                                    { factor: "回收率 +10%", npvChange: 14 },
+                                  ]}
+                                  layout="vertical"
+                                  margin={{ top: 20, right: 20, left: 20, bottom: 0 }}
+                                >
+                                  <CartesianGrid strokeDasharray="3 3" stroke="#00000010" horizontal={true} vertical={false} />
+                                  <XAxis type="number" stroke="#00000050" fontSize={10} tickLine={false} axisLine={false} tickFormatter={(val) => `${val}%`} />
+                                  <YAxis dataKey="factor" type="category" stroke="#00000050" fontSize={10} tickLine={false} axisLine={false} width={80} />
+                                  <RechartsTooltip cursor={{ fill: "#00000005" }} contentStyle={{ backgroundColor: "#fff", border: "1px solid #e5e7eb", fontSize: "12px", color: "#1f2937" }} formatter={(value: number) => [`${value}%`, "NPV 变动"]} />
+                                  <Bar dataKey="npvChange" radius={[0, 4, 4, 0]}>
+                                    {[
+                                      { factor: "回收率 -10%", npvChange: -15 },
+                                      { factor: "回收率 -5%", npvChange: -8 },
+                                      { factor: "基准 (Base)", npvChange: 0 },
+                                      { factor: "回收率 +5%", npvChange: 7 },
+                                      { factor: "回收率 +10%", npvChange: 14 },
+                                    ].map((entry, index) => (
+                                      <Cell key={`cell-${index}`} fill={entry.npvChange < 0 ? "#ef4444" : "#3b82f6"} />
+                                    ))}
+                                  </Bar>
+                                  <ReferenceLine x={0} stroke="#00000015" />
+                                </BarChart>
+                              </ResponsiveContainer>
                             </div>
                           </TabsContent>
                         </div>
