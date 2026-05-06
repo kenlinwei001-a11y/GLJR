@@ -21,7 +21,7 @@ export function PortfolioBuilder() {
         <div className="flex items-center gap-2">
           <Briefcase className="w-4 h-4 text-primary" />
           <h3 className="text-sm font-semibold text-foreground/90">
-            组合构建 (Portfolio)
+            组合构建
           </h3>
         </div>
         <button

@@ -17,7 +17,7 @@ export function DataMappingPanel() {
     <div className="flex flex-col h-full bg-card rounded-2xl shadow-sm border border-border/40 overflow-hidden">
       <div className="px-6 py-4 border-b border-border/40 bg-muted/10 flex justify-between items-center shrink-0">
         <h3 className="text-sm font-semibold flex items-center gap-2">
-          <Workflow className="w-4 h-4 text-primary" /> 数据映射规则引擎 (Data Mapping)
+          <Workflow className="w-4 h-4 text-primary" /> 数据映射规则引擎
         </h3>
         <Badge variant="outline" className="font-mono text-xs bg-card shadow-sm">
           目标模型: Standard_Asset_v3
@@ -64,7 +64,7 @@ export function DataMappingPanel() {
                 <FileJson className="w-4 h-4" /> 转换规则详情
               </h4>
               <div className="bg-card border border-border/60 rounded-xl p-4 shadow-sm overflow-hidden mb-6">
-                <div className="font-mono text-xs text-muted-foreground mb-2">Transform Function:</div>
+                <div className="font-mono text-xs text-muted-foreground mb-2">转换函数:</div>
                 <div className="font-mono text-sm">
                    <span className="text-primary">function</span> <span className="text-blue-600">applyRule</span>(value) {'{\n'}
                    <div className="pl-4 py-2 bg-muted/20 my-2 rounded text-emerald-700 dark:text-emerald-400 font-semibold border-l-2 border-emerald-500">

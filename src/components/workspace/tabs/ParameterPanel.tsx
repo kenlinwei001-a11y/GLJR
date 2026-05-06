@@ -20,6 +20,7 @@ function ParamSlider({
   step,
   suffix,
 }: {
+  key?: React.Key;
   label: string;
   value: number;
   setValue: (val: number) => void;
@@ -87,7 +88,7 @@ export function ParameterPanel() {
           <AccordionTrigger className="px-5 py-3 hover:no-underline hover:bg-muted/30">
             <div className="flex items-center gap-2">
               <Globe className="w-3.5 h-3.5 text-muted-foreground" />
-              <span className="text-xs font-medium">全局参数 (Global)</span>
+              <span className="text-xs font-medium">全局参数</span>
             </div>
           </AccordionTrigger>
           <AccordionContent className="px-5 pb-4 pt-1 flex flex-col gap-3">
@@ -111,7 +112,7 @@ export function ParameterPanel() {
             <div className="flex items-center gap-2">
               <Layers className="w-3.5 h-3.5 text-muted-foreground" />
               <span className="text-xs font-medium">
-                资产类参数 (Asset Type)
+                资产类参数
               </span>
             </div>
           </AccordionTrigger>
@@ -135,7 +136,7 @@ export function ParameterPanel() {
           <AccordionTrigger className="px-5 py-3 hover:no-underline hover:bg-muted/30">
             <div className="flex items-center gap-2">
               <Tag className="w-3.5 h-3.5 text-muted-foreground" />
-              <span className="text-xs font-medium">标的参数 (Asset)</span>
+              <span className="text-xs font-medium">标的参数</span>
             </div>
           </AccordionTrigger>
           <AccordionContent className="px-5 pb-4 pt-1 flex flex-col gap-3">

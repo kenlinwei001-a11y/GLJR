@@ -77,8 +77,8 @@ export function AssetList({
   };
 
   return (
-    <div className="flex flex-col h-full overflow-hidden">
-      <div className="p-4 border-b border-border/40 shrink-0 flex flex-col gap-4 bg-card/80 backdrop-blur-md">
+    <div className="flex flex-col h-full overflow-hidden bg-transparent">
+      <div className="p-5 border-b border-black/5 shrink-0 flex flex-col gap-4 bg-transparent">
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-semibold tracking-tight text-foreground/90">
             活跃资产
@@ -130,11 +130,11 @@ export function AssetList({
                 <div
                   key={asset.id}
                   onClick={() => onSelectAsset(asset.id)}
-                  className={`group relative flex flex-col gap-2 p-3.5 rounded-2xl text-left cursor-pointer transition-all duration-200 border ${
+                  className={`group relative flex flex-col gap-2 p-4 rounded-[20px] text-left cursor-pointer transition-all duration-300 border ${
                     selectedAssetId === asset.id
-                      ? "border-primary shadow-sm bg-background"
-                      : "border-transparent hover:border-border/40 hover:bg-card/60 hover:shadow-sm"
-                  } ${checked ? "bg-primary/5 border-primary/30" : ""}`}
+                      ? "bg-white shadow-[0_8px_30px_rgb(0,0,0,0.06)] border-transparent scale-[1.02] -translate-y-0.5 z-10"
+                      : "border-transparent bg-transparent hover:bg-white/40 hover:shadow-sm"
+                  } ${checked ? "bg-primary/5 ring-1 ring-primary/20" : ""}`}
                 >
                   <div 
                     className={`absolute top-3 right-3 w-4 h-4 rounded border flex items-center justify-center transition-colors cursor-pointer ${checked ? 'bg-primary border-primary' : 'border-border/50 group-hover:border-primary/50'}`}
@@ -170,7 +170,7 @@ export function AssetList({
                       variant="outline"
                       className={`text-[10px] px-1.5 py-0 h-4 rounded-sm shadow-none ${getRiskColor(asset.risk_level)}`}
                     >
-                      风险: {asset.risk_level}
+                      风险: {asset.risk_level === 'High' ? '高' : asset.risk_level === 'Medium' ? '中' : '低'}
                     </Badge>
                   </div>
                 </div>

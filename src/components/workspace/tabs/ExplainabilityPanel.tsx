@@ -21,7 +21,7 @@ export function ExplainabilityPanel() {
         <div className="flex items-center gap-2">
           <Search className="w-4 h-4 text-primary" />
           <h3 className="text-sm font-semibold text-foreground/90">
-            审计溯源 (Explainability)
+            审计溯源
           </h3>
         </div>
         <Badge
@@ -39,19 +39,19 @@ export function ExplainabilityPanel() {
               value="trace"
               className="text-xs font-medium data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:text-primary border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-0 pb-2 focus-visible:ring-0"
             >
-              Trace 解释链路
+              解释链路
             </TabsTrigger>
             <TabsTrigger
               value="lineage"
               className="text-xs font-medium data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:text-primary border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-0 pb-2 focus-visible:ring-0"
             >
-              Lineage 数据血缘
+              数据血缘
             </TabsTrigger>
             <TabsTrigger
               value="assumptions"
               className="text-xs font-medium data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:text-primary border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-0 pb-2 focus-visible:ring-0"
             >
-              Assumptions 前提假设
+              前提假设
             </TabsTrigger>
           </TabsList>
         </div>
@@ -119,7 +119,7 @@ export function ExplainabilityPanel() {
                         {item.field}
                       </span>
                       <span className="text-[10px] text-muted-foreground">
-                        Sync: {item.time}
+                        同步时间: {item.time}
                       </span>
                     </div>
                   </div>
@@ -128,11 +128,11 @@ export function ExplainabilityPanel() {
                       variant="secondary"
                       className="text-[9px] bg-muted shadow-none"
                     >
-                      Src: {item.source}
+                      来源: {item.source}
                     </Badge>
                     <div className="flex items-center gap-1 mt-1 text-[10px] text-primary">
                       <ShieldCheck className="w-3 h-3" />
-                      <span>Conf: {item.confidence * 100}%</span>
+                      <span>置信度: {item.confidence * 100}%</span>
                     </div>
                   </div>
                 </div>

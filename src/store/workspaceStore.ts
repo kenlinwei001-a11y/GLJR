@@ -85,6 +85,7 @@ interface WorkspaceState {
   optimizePortfolio: () => void;
   setSelectedStrategy: (id: string | null) => void;
   loadAssetData: (assetId: string) => void;
+  recalculate: () => void;
 }
 
 const generateMockParams = (seed: number): ParameterSet => ({

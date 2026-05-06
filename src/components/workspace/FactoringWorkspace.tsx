@@ -49,6 +49,10 @@ export function FactoringWorkspace() {
     },
   ];
 
+  const selectedArData = ars.find((a) => a.id === selectedAr) || ars[0];
+  const invoiceTotal = selectedArData.amount * 10000;
+  const amountSuggest = invoiceTotal * 0.8 - invoiceTotal * 0.015;
+
   return (
     <div className="flex h-full w-full overflow-hidden bg-background">
       {/* Sidebar */}
@@ -133,7 +137,7 @@ export function FactoringWorkspace() {
               <button onClick={() => {
                 setIsCalculating(true);
                 setTimeout(() => setIsCalculating(false), 2000);
-              }} className="text-sm font-medium px-4 py-2 bg-primary text-primary-foreground rounded-xl hover:bg-primary/90 shadow-sm transition-all flex items-center gap-2 w-[150px] justify-center">
+              }} className="text-sm font-medium px-4 py-2 bg-primary text-primary-foreground rounded-xl hover:bg-primary/90 shadow-sm transition-all flex items-center gap-2 min-w-[160px] justify-center whitespace-nowrap">
                 {isCalculating ? <Sparkles className="w-4 h-4 animate-pulse" /> : <><Calculator className="w-4 h-4" /> 融资折扣率测算</>}
               </button>
             </div>
@@ -169,10 +173,10 @@ export function FactoringWorkspace() {
                     <tbody className="divide-y divide-border/40 font-mono text-xs">
                       <tr className="hover:bg-muted/10">
                         <td className="p-3 font-medium text-foreground">
-                          011002200 / 33880191
+                          011002200 / {33880000 + selectedAr * 10}
                         </td>
                         <td className="p-3">2026-03-12</td>
-                        <td className="p-3 text-right">¥1,250,000</td>
+                        <td className="p-3 text-right">¥{new Intl.NumberFormat("zh-CN").format(invoiceTotal * 0.4)}</td>
                         <td className="p-3">
                           <span className="flex items-center gap-1 text-emerald-600">
                             <CheckCircle2 className="w-3.5 h-3.5" /> 验真通过
@@ -181,29 +185,31 @@ export function FactoringWorkspace() {
                       </tr>
                       <tr className="hover:bg-muted/10">
                         <td className="p-3 font-medium text-foreground">
-                          011002200 / 33880192
+                          011002200 / {33880011 + selectedAr * 10}
                         </td>
                         <td className="p-3">2026-03-15</td>
-                        <td className="p-3 text-right">¥2,450,000</td>
+                        <td className="p-3 text-right">¥{new Intl.NumberFormat("zh-CN").format(invoiceTotal * 0.4)}</td>
                         <td className="p-3">
                           <span className="flex items-center gap-1 text-emerald-600">
                             <CheckCircle2 className="w-3.5 h-3.5" /> 验真通过
                           </span>
                         </td>
                       </tr>
-                      <tr className="hover:bg-muted/10 bg-amber-500/5">
-                        <td className="p-3 font-medium text-foreground">
-                          031002100 / 89128833
-                        </td>
-                        <td className="p-3">2026-03-20</td>
-                        <td className="p-3 text-right">¥1,300,000</td>
-                        <td className="p-3">
-                          <span className="flex items-center gap-1 text-amber-600">
-                            <AlertTriangle className="w-3.5 h-3.5" />{" "}
-                            冲红/作废风险
-                          </span>
-                        </td>
-                      </tr>
+                      {selectedAr % 2 !== 0 && (
+                        <tr className="hover:bg-muted/10 bg-amber-500/5">
+                          <td className="p-3 font-medium text-foreground">
+                            031002100 / {89128800 + selectedAr}
+                          </td>
+                          <td className="p-3">2026-03-20</td>
+                          <td className="p-3 text-right">¥{new Intl.NumberFormat("zh-CN").format(invoiceTotal * 0.2)}</td>
+                          <td className="p-3">
+                            <span className="flex items-center gap-1 text-amber-600">
+                              <AlertTriangle className="w-3.5 h-3.5" />{" "}
+                              冲红/作废风险
+                            </span>
+                          </td>
+                        </tr>
+                       )}
                     </tbody>
                   </table>
                 </div>
@@ -241,13 +247,13 @@ export function FactoringWorkspace() {
                     核心企业可用额度
                   </h4>
                   <div className="text-3xl font-serif text-foreground/90">
-                    ¥2.8{" "}
+                    ¥{2.8 + selectedAr * 0.5}{" "}
                     <span className="text-sm text-muted-foreground font-sans">
                       亿
                     </span>
                   </div>
                   <p className="text-xs text-muted-foreground mt-2">
-                    总授信: 10亿 | 占用: 7.2亿
+                    总授信: {10 + selectedAr * 2}亿 | 占用: {(10 + selectedAr * 2 - (2.8 + selectedAr * 0.5)).toFixed(1)}亿
                   </p>
                 </div>
               </div>
@@ -261,7 +267,7 @@ export function FactoringWorkspace() {
                 <div className="space-y-4 text-sm">
                   <div className="flex justify-between items-center border-b border-border/50 pb-2">
                     <span className="text-muted-foreground">发票总金额</span>
-                    <span className="font-mono font-medium">¥5,000,000</span>
+                    <span className="font-mono font-medium">¥{new Intl.NumberFormat("zh-CN").format(invoiceTotal)}</span>
                   </div>
                   <div className="flex justify-between items-center border-b border-border/50 pb-2">
                     <span className="text-muted-foreground">
@@ -284,7 +290,7 @@ export function FactoringWorkspace() {
                       首笔建议放款金额
                     </span>
                     <div className="text-2xl font-mono font-bold text-primary mt-1">
-                      ¥3,925,000
+                      ¥{new Intl.NumberFormat("zh-CN").format(amountSuggest)}
                     </div>
                   </div>
                 </div>

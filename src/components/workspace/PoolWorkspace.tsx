@@ -125,7 +125,7 @@ export function PoolWorkspace() {
               <button onClick={() => {
                 setIsCalculating(true);
                 setTimeout(() => setIsCalculating(false), 2000);
-              }} className="text-sm font-medium px-4 py-2 bg-primary text-primary-foreground rounded-xl hover:bg-primary/90 shadow-sm transition-all flex items-center gap-2 w-[120px] justify-center">
+              }} className="text-sm font-medium px-4 py-2 bg-primary text-primary-foreground rounded-xl hover:bg-primary/90 shadow-sm transition-all flex items-center gap-2 min-w-[120px] justify-center whitespace-nowrap">
                 {isCalculating ? <Loader2 className="w-4 h-4 animate-spin" /> : <><Calculator className="w-4 h-4" /> 重新估值</>}
               </button>
             </div>

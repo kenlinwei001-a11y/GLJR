@@ -27,7 +27,7 @@ export function IntegrationWorkspace() {
   const systems = [
     {
       id: 1,
-      name: "核心信贷系统 (LMS)",
+      name: "核心信贷系统",
       type: "API",
       status: "connected",
       lastSync: "10 分钟前",
@@ -51,11 +51,19 @@ export function IntegrationWorkspace() {
     },
     {
       id: 4,
-      name: "资产拍卖系统 (Auction)",
+      name: "资产拍卖系统",
       type: "API/抓取",
       status: "connected",
       lastSync: "1 小时前",
       records: "85K",
+    },
+    {
+      id: 5,
+      name: "历史项目库",
+      type: "知识图谱/API",
+      status: "connected",
+      lastSync: "实时",
+      records: "1,204 份",
     },
   ];
 
@@ -119,6 +127,7 @@ export function IntegrationWorkspace() {
         {selectedSystem === 2 && <DDSystem />}
         {selectedSystem === 3 && <RiskSystem />}
         {selectedSystem === 4 && <AuctionSystem />}
+        {selectedSystem === 5 && <HistoryProjectSystem />}
       </div>
     </div>
   );
@@ -137,11 +146,11 @@ function LMSSystem() {
               variant="secondary"
               className="text-[10px] bg-emerald-500/10 text-emerald-600 shadow-none hover:bg-emerald-500/20"
             >
-              连接正常 (Connected)
+              连接正常
             </Badge>
           </div>
           <h1 className="text-3xl font-serif tracking-tight text-foreground/90 mb-2">
-            核心信贷系统 (LMS)
+            核心信贷系统
           </h1>
           <p className="text-sm text-muted-foreground flex items-center gap-2">
             <span className="flex items-center gap-1">
@@ -153,7 +162,7 @@ function LMSSystem() {
         </div>
         <div className="flex gap-3">
           <button className="text-sm font-medium px-4 py-2 bg-card border border-border/60 rounded-xl hover:bg-muted shadow-sm transition-all flex items-center gap-2">
-            <History className="w-4 h-4" /> 运行日志 (ETL Logs)
+            <History className="w-4 h-4" /> 运行日志
           </button>
           <button className="text-sm font-medium px-4 py-2 bg-primary text-primary-foreground rounded-xl hover:bg-primary/90 shadow-sm transition-all flex items-center gap-2">
             <RefreshCcw className="w-4 h-4" /> 立即手动同步
@@ -168,19 +177,19 @@ function LMSSystem() {
               value="connection"
               className="text-sm font-medium data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:text-primary border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-0 pb-2 focus-visible:ring-0"
             >
-              连接配置 (Connection)
+              连接配置
             </TabsTrigger>
             <TabsTrigger
               value="mapping"
               className="text-sm font-medium data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:text-primary border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-0 pb-2 focus-visible:ring-0"
             >
-              全局字段映射 (Global Mapping)
+              全局字段映射
             </TabsTrigger>
             <TabsTrigger
               value="monitor"
               className="text-sm font-medium data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:text-primary border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-0 pb-2 focus-visible:ring-0"
             >
-              同步监控 (ETL Monitor)
+              同步监控
             </TabsTrigger>
           </TabsList>
         </div>
@@ -255,7 +264,6 @@ function LMSSystem() {
             <div className="flex items-center justify-between mb-6">
               <h3 className="text-lg font-semibold flex items-center gap-2">
                 <FileJson className="w-5 h-5 text-primary" /> 全局映射规则字典
-                (ETL Mapping)
               </h3>
               <Badge variant="outline" className="shadow-sm">
                 模型版本: Standard_Asset_v3
@@ -266,13 +274,13 @@ function LMSSystem() {
                 <thead className="bg-muted/30 sticky top-0 backdrop-blur-sm z-10">
                   <tr>
                     <th className="px-4 py-3 text-left font-semibold text-muted-foreground text-xs uppercase">
-                      客户源系统字段 (Source)
+                      客户源系统字段
                     </th>
                     <th className="px-4 py-3 text-center text-xs font-semibold text-muted-foreground uppercase w-16">
                       解析
                     </th>
                     <th className="px-4 py-3 text-left font-semibold text-muted-foreground text-xs uppercase">
-                      标准模型目标 (Target)
+                      标准模型目标
                     </th>
                     <th className="px-4 py-3 text-left font-semibold text-muted-foreground text-xs uppercase">
                       转换函数 / 规则
@@ -297,7 +305,7 @@ function LMSSystem() {
                       toNumber(val) * 1.0
                     </td>
                     <td className="px-4 py-3 text-right text-emerald-600">
-                      Active
+                      活跃
                     </td>
                   </tr>
                   <tr className="hover:bg-muted/10">
@@ -314,7 +322,7 @@ function LMSSystem() {
                       trim(val)
                     </td>
                     <td className="px-4 py-3 text-right text-emerald-600">
-                      Active
+                      活跃
                     </td>
                   </tr>
                   <tr className="hover:bg-muted/10 bg-amber-500/5">
@@ -331,7 +339,7 @@ function LMSSystem() {
                       mapRiskRating(val)
                     </td>
                     <td className="px-4 py-3 text-right flex items-center justify-end gap-1.5 text-amber-600">
-                      <AlertTriangle className="w-3 h-3" /> Warning
+                      <AlertTriangle className="w-3 h-3" /> 警告
                     </td>
                   </tr>
                 </tbody>
@@ -351,14 +359,14 @@ function LMSSystem() {
               </h3>
               <div className="flex-1 flex items-center justify-center border border-dashed border-border/60 rounded-xl bg-muted/10">
                 <span className="text-sm text-muted-foreground">
-                  数据可视化图表组件加载中...
+                  已生成资产分析图表
                 </span>
               </div>
             </div>
             <div className="col-span-1 flex flex-col gap-4">
               <div className="rounded-2xl border border-border/40 bg-card p-5 shadow-sm">
                 <span className="text-xs text-muted-foreground uppercase font-semibold">
-                  今日成功入库 (Success)
+                  今日成功入库
                 </span>
                 <div className="text-3xl font-serif text-foreground/90 mt-1">
                   12,450{" "}
@@ -369,7 +377,7 @@ function LMSSystem() {
               </div>
               <div className="rounded-2xl border border-border/40 bg-card p-5 shadow-sm">
                 <span className="text-xs text-muted-foreground uppercase font-semibold">
-                  异常丢弃率 (Error Rate)
+                  异常丢弃率
                 </span>
                 <div className="text-3xl font-serif text-amber-600 mt-1">
                   0.82{" "}
@@ -414,7 +422,7 @@ function DDSystem() {
             </Badge>
           </div>
           <h1 className="text-3xl font-serif tracking-tight text-foreground/90 mb-2">
-            尽调系统 (Due Diligence)
+            尽调系统
           </h1>
           <p className="text-sm text-muted-foreground flex items-center gap-2">
             提供从PDF、扫描件到结构化数据的自动化抽取及验证支撑
@@ -514,7 +522,7 @@ function RiskSystem() {
               variant="secondary"
               className="text-[10px] bg-amber-500/10 text-amber-600 shadow-none border border-amber-500/20"
             >
-              API 连接异常 (Error)
+              API 连接异常
             </Badge>
           </div>
           <h1 className="text-3xl font-serif tracking-tight text-foreground/90 mb-2">
@@ -533,7 +541,7 @@ function RiskSystem() {
 
       <div className="border border-amber-500/30 bg-amber-500/5 rounded-2xl p-6 mb-6">
         <h3 className="text-sm font-semibold text-amber-800 dark:text-amber-500 flex items-center gap-2 mb-2">
-          <AlertTriangle className="w-4 h-4" /> 错误详情 (HTTP 401 Unauthorized)
+          <AlertTriangle className="w-4 h-4" /> 错误详情 (HTTP 401: Unauthorized)
         </h3>
         <p className="text-sm text-amber-700/80 mb-4 font-mono bg-white/50 dark:bg-black/20 p-3 rounded-lg border border-amber-500/20">
           {"{"}"error": "invalid_api_key", "message": "The provided API key has
@@ -581,11 +589,11 @@ function AuctionSystem() {
               variant="secondary"
               className="text-[10px] bg-emerald-500/10 text-emerald-600 shadow-none border border-emerald-500/20"
             >
-              聚合对接正常 (Connected)
+              聚合对接正常
             </Badge>
           </div>
           <h1 className="text-3xl font-serif tracking-tight text-foreground/90 mb-2">
-            资产拍卖系统 (Auction Data)
+            资产拍卖系统
           </h1>
           <p className="text-sm text-muted-foreground flex items-center gap-2">
             对接外部主流资产拍卖与司法处置平台，获取实时竞价与成交数据
@@ -721,6 +729,78 @@ function AuctionSystem() {
             >
               0 条记录
             </Badge>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function HistoryProjectSystem() {
+  return (
+    <div className="p-8 h-full flex flex-col max-w-6xl mx-auto w-full">
+      <div className="flex items-start justify-between mb-8 shrink-0">
+        <div>
+          <div className="flex items-center gap-2 mb-2">
+            <Badge variant="outline" className="font-mono text-[10px] bg-card">
+              ID: SYS-HIS-55
+            </Badge>
+            <Badge
+              variant="secondary"
+              className="text-[10px] bg-emerald-500/10 text-emerald-600 shadow-none border border-emerald-500/20"
+            >
+              正常通信
+            </Badge>
+          </div>
+          <h1 className="text-3xl font-serif tracking-tight text-foreground/90 mb-2">
+            历史项目库
+          </h1>
+          <p className="text-sm text-muted-foreground flex items-center gap-2">
+            基于知识图谱管理企业过往交易案例、资产估值历史及相似违约特征
+          </p>
+        </div>
+        <div className="flex gap-3">
+          <button className="text-sm font-medium px-4 py-2 bg-primary text-primary-foreground rounded-xl hover:bg-primary/90 shadow-sm transition-all flex items-center gap-2 min-w-[120px] justify-center whitespace-nowrap">
+            配置图谱映射
+          </button>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-3 gap-6 mb-8">
+        <div className="col-span-1 border border-border/40 bg-zinc-900 text-white rounded-2xl p-6 shadow-sm relative overflow-hidden">
+          <div className="absolute top-0 right-0 p-4 opacity-10">
+            <Database className="w-24 h-24" />
+          </div>
+          <h3 className="text-sm font-semibold tracking-wider text-zinc-400 mb-4 flex items-center gap-2 relative z-10">
+            <CheckCircle2 className="w-4 h-4 text-emerald-400" /> API 端点状态
+          </h3>
+          <div className="text-sm font-mono bg-black/40 p-3 rounded-lg border border-white/10 relative z-10 mb-4">
+            https://api.internal/history/v2
+          </div>
+          <div className="flex justify-between items-center text-xs text-zinc-400 relative z-10">
+            <span>GraphDB: Neo4j</span>
+            <span className="text-emerald-400">延迟: 12ms</span>
+          </div>
+        </div>
+
+        <div className="col-span-2 border border-border/40 bg-card rounded-2xl p-6 shadow-sm">
+          <h3 className="text-sm font-semibold text-foreground/80 mb-4">
+            近期入库项目记录
+          </h3>
+          <div className="space-y-4">
+            {[
+              { name: "2024Q1 供应链金融保理及逾期资产包", date: "2024-03-12", amount: "¥12,400万" },
+              { name: "某地方交通城投基础设施信托逾期违约总结", date: "2024-02-28", amount: "¥45,000万" },
+              { name: "商业地产商企租金收益权结构化融资案例", date: "2024-01-15", amount: "¥7,800万" },
+            ].map((record, i) => (
+              <div key={i} className="flex justify-between items-center pb-3 border-b border-border/40 last:border-0 last:pb-0">
+                <div className="flex flex-col gap-1">
+                  <span className="text-sm font-medium">{record.name}</span>
+                  <span className="text-xs text-muted-foreground">{record.date}</span>
+                </div>
+                <span className="text-sm font-mono text-foreground/80">{record.amount}</span>
+              </div>
+            ))}
           </div>
         </div>
       </div>

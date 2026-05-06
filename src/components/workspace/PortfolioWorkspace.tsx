@@ -22,14 +22,14 @@ export function PortfolioWorkspace() {
       name: "Q3 不良资产包 Alpha",
       value: "¥4,500万",
       irr: "17.5%",
-      status: "Active",
+      status: "活跃",
     },
     {
       id: 2,
       name: "房地产保理组合 Beta",
       value: "¥1,250万",
       irr: "12.0%",
-      status: "Draft",
+      status: "草稿",
     },
   ];
 
@@ -55,7 +55,7 @@ export function PortfolioWorkspace() {
                   <span className="font-semibold text-sm tracking-tight">
                     {p.name}
                   </span>
-                  {p.status === "Active" ? (
+                  {p.status === "活跃" ? (
                     <CheckCircle2 className="w-4 h-4 text-emerald-500" />
                   ) : (
                     <Badge
@@ -112,10 +112,10 @@ export function PortfolioWorkspace() {
             </div>
             <div className="flex gap-3">
               <button className="text-sm font-medium px-4 py-2 bg-card border border-border/60 rounded-xl hover:bg-muted shadow-sm transition-all flex items-center gap-2">
-                <BarChart2 className="w-4 h-4" /> 场景推演 (Scenario)
+                <BarChart2 className="w-4 h-4" /> 场景推演
               </button>
               <button className="text-sm font-medium px-4 py-2 bg-primary text-primary-foreground rounded-xl hover:bg-primary/90 shadow-sm transition-all flex items-center gap-2">
-                <Settings2 className="w-4 h-4" /> 组合优化 (Optimizer)
+                <Settings2 className="w-4 h-4" /> 组合优化
               </button>
             </div>
           </div>
@@ -127,19 +127,19 @@ export function PortfolioWorkspace() {
                   value="builder"
                   className="text-sm font-medium data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:text-primary border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-0 pb-2 focus-visible:ring-0"
                 >
-                  资金配置与优化 (Builder & Optimizer)
+                  资金配置与优化
                 </TabsTrigger>
                 <TabsTrigger
                   value="scenario"
                   className="text-sm font-medium data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:text-primary border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-0 pb-2 focus-visible:ring-0"
                 >
-                  场景推演 (Scenario Analysis)
+                  场景推演
                 </TabsTrigger>
                 <TabsTrigger
                   value="compare"
                   className="text-sm font-medium data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:text-primary border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-0 pb-2 focus-visible:ring-0"
                 >
-                  多组合对比 (Portfolio Compare)
+                  多组合对比
                 </TabsTrigger>
               </TabsList>
             </div>
@@ -153,7 +153,6 @@ export function PortfolioWorkspace() {
                 <div className="rounded-2xl border border-border/40 bg-card p-6 shadow-sm flex flex-col flex-1 min-h-[300px]">
                   <h3 className="text-lg font-semibold mb-4 border-b border-border/40 pb-4 flex items-center gap-2">
                     <Shuffle className="w-5 h-5 text-primary" /> 资金配置树
-                    (Portfolio Builder)
                   </h3>
                   <div className="flex-1 flex items-center justify-center border-2 border-dashed border-border/60 rounded-xl bg-muted/10">
                     <div className="text-center">
@@ -171,12 +170,12 @@ export function PortfolioWorkspace() {
                 {/* Optimizer Output */}
                 <div className="rounded-2xl border border-border/40 bg-card p-6 shadow-sm flex flex-col shrink-0">
                   <h3 className="text-lg font-semibold mb-4">
-                    最优化约束 (Constraints)
+                    最优化约束
                   </h3>
                   <div className="grid grid-cols-2 gap-8">
                     <div className="space-y-4">
                       <div className="flex justify-between items-center text-sm font-medium">
-                        <span>最大风险暴露 (Max Risk)</span>
+                        <span>最大风险暴露</span>
                         <span className="font-mono">80%</span>
                       </div>
                       <Slider
@@ -188,7 +187,7 @@ export function PortfolioWorkspace() {
                     </div>
                     <div className="space-y-4">
                       <div className="flex justify-between items-center text-sm font-medium">
-                        <span>最长回收期 (Max Duration)</span>
+                        <span>最长回收期</span>
                         <span className="font-mono">36 个月</span>
                       </div>
                       <Slider
@@ -206,7 +205,6 @@ export function PortfolioWorkspace() {
               <div className="col-span-1 rounded-2xl border border-border/40 bg-card p-6 shadow-sm flex flex-col h-full">
                 <h3 className="text-lg font-semibold mb-6 flex items-center gap-2">
                   <TrendingUp className="w-5 h-5 text-primary" /> 实时指标
-                  (Metrics)
                 </h3>
 
                 <div className="space-y-6 flex-1">
@@ -222,13 +220,13 @@ export function PortfolioWorkspace() {
                     <span className="text-xs text-muted-foreground font-medium uppercase tracking-wider">
                       NPV (净现值)
                     </span>
-                    <span className="text-2xl font-mono text-foreground/90">
+                    <span className="text-2xl font-mono text-foreground/90 whitespace-nowrap">
                       ¥524万
                     </span>
                   </div>
                   <div className="p-4 rounded-xl border border-border/40 bg-muted/20 flex flex-col justify-center gap-1">
                     <span className="text-xs text-muted-foreground font-medium uppercase tracking-wider">
-                      风险度 (Risk Score)
+                      风险度
                     </span>
                     <span className="text-2xl font-mono text-foreground/90">
                       65
@@ -249,30 +247,30 @@ export function PortfolioWorkspace() {
                   <BarChart2 className="w-8 h-8" />
                 </div>
                 <h3 className="text-xl font-serif mb-2">
-                  场景推演 (Scenario Analysis)
+                  场景推演
                 </h3>
                 <p className="text-muted-foreground text-sm max-w-md mx-auto mb-8">
-                  基准场景 (Base)、乐观场景 (Best)、悲观场景 (Worst)
-                  多维测算引擎正在初始化...
+                  基准场景、乐观场景、悲观场景
+                  多维测算已就绪
                 </p>
                 <div className="flex gap-4">
                   <div className="px-6 py-4 rounded-xl border border-border/60 bg-muted/20 flex flex-col items-center gap-2">
-                    <span className="font-semibold text-sm">Base Scenario</span>
-                    <span className="font-mono text-xl text-primary">
+                    <span className="font-semibold text-sm">基准场景</span>
+                    <span className="font-mono text-xl text-primary whitespace-nowrap">
                       17.5%
                     </span>
                   </div>
                   <div className="px-6 py-4 rounded-xl border border-border/60 bg-muted/20 flex flex-col items-center gap-2">
-                    <span className="font-semibold text-sm">Best Scenario</span>
-                    <span className="font-mono text-xl text-emerald-600">
+                    <span className="font-semibold text-sm">乐观场景</span>
+                    <span className="font-mono text-xl text-emerald-600 whitespace-nowrap">
                       22.4%
                     </span>
                   </div>
                   <div className="px-6 py-4 rounded-xl border border-border/60 bg-muted/20 flex flex-col items-center gap-2">
                     <span className="font-semibold text-sm">
-                      Worst Scenario
+                      悲观场景
                     </span>
-                    <span className="font-mono text-xl text-red-600">8.2%</span>
+                    <span className="font-mono text-xl text-red-600 whitespace-nowrap">8.2%</span>
                   </div>
                 </div>
               </div>
@@ -286,10 +284,10 @@ export function PortfolioWorkspace() {
                   <PieChart className="w-8 h-8" />
                 </div>
                 <h3 className="text-xl font-serif mb-2">
-                  多组合对比 (Portfolio Compare)
+                  多组合对比
                 </h3>
                 <p className="text-muted-foreground text-sm max-w-md mx-auto mb-8">
-                  即将支持组合维度的雷达图与有效前沿 (Efficient Frontier)
+                  即将支持组合维度的雷达图与有效前沿
                   分析，比较「组合 A」与「组合 B」风险调整后收益。
                 </p>
               </div>

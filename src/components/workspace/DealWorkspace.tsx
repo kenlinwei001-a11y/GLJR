@@ -33,7 +33,7 @@ export function DealWorkspace() {
     {
       id: 2,
       name: "债务重组计划 X",
-      type: "Restructuring",
+      type: "重组",
       targetPool: "沿海地区消费金融 C",
     },
   ];
@@ -45,7 +45,7 @@ export function DealWorkspace() {
         <div className="p-4 border-b border-border/40 shrink-0 flex items-center justify-between">
           <h2 className="text-sm font-semibold tracking-tight text-foreground/90 flex items-center gap-2">
             <Network className="w-4 h-4 text-primary" />
-            交易结构 (Deal Structuring)
+            交易结构
           </h2>
           <button className="w-6 h-6 flex items-center justify-center rounded-md hover:bg-muted text-muted-foreground transition-colors">
             <Plus className="w-4 h-4" />
@@ -105,7 +105,7 @@ export function DealWorkspace() {
                   variant="secondary"
                   className="text-[10px] bg-amber-500/10 text-amber-600 shadow-none"
                 >
-                  Draft (模拟中)
+                  模拟中 (草稿)
                 </Badge>
               </div>
               <h1 className="text-3xl font-serif tracking-tight text-foreground/90 mb-2">
@@ -148,19 +148,19 @@ export function DealWorkspace() {
                   value="tranches"
                   className="text-sm font-medium data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:text-primary border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-0 pb-2 focus-visible:ring-0"
                 >
-                  分层结构 (Tranches & Pricing)
+                  分层结构
                 </TabsTrigger>
                 <TabsTrigger
                   value="waterfall"
                   className="text-sm font-medium data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:text-primary border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-0 pb-2 focus-visible:ring-0"
                 >
-                  现金流瀑布 (Waterfall Logic)
+                  现金流瀑布
                 </TabsTrigger>
                 <TabsTrigger
                   value="sim"
                   className="text-sm font-medium data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:text-primary border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-0 pb-2 focus-visible:ring-0"
                 >
-                  压力测试结果 (Simulation)
+                  压力测试结果
                 </TabsTrigger>
               </TabsList>
             </div>
@@ -190,10 +190,10 @@ export function DealWorkspace() {
                     <div className="flex-1">
                       <div className="flex justify-between items-center mb-1">
                         <span className="font-semibold text-sm">
-                          优先A级 (Senior)
+                          优先A级
                         </span>
                         <span className="text-xs text-muted-foreground font-mono">
-                          Priority: 1
+                          优先级: 1
                         </span>
                       </div>
                       <div className="w-full bg-muted rounded-full h-1.5 mb-2 overflow-hidden">
@@ -218,10 +218,10 @@ export function DealWorkspace() {
                     <div className="flex-1">
                       <div className="flex justify-between items-center mb-1">
                         <span className="font-semibold text-sm">
-                          夹层级 (Mezzanine)
+                          夹层级
                         </span>
                         <span className="text-xs text-muted-foreground font-mono">
-                          Priority: 2
+                          优先级: 2
                         </span>
                       </div>
                       <div className="w-full bg-muted rounded-full h-1.5 mb-2 overflow-hidden">
@@ -246,10 +246,10 @@ export function DealWorkspace() {
                     <div className="flex-1">
                       <div className="flex justify-between items-center mb-1">
                         <span className="font-semibold text-sm">
-                          劣后级 (Junior/Residual)
+                          劣后级
                         </span>
                         <span className="text-xs text-muted-foreground font-mono">
-                          Priority: 3
+                          优先级: 3
                         </span>
                       </div>
                       <div className="w-full bg-muted rounded-full h-1.5 mb-2 overflow-hidden">
@@ -291,19 +291,19 @@ export function DealWorkspace() {
                 <div className="p-4 border-b border-border/40 bg-muted/5 flex items-center justify-between">
                   <h3 className="text-sm font-semibold flex items-center gap-2">
                     <AlignVerticalSpaceAround className="w-4 h-4 text-primary" />{" "}
-                    分配引擎 (Allocation Engine)
+                    分配引擎
                   </h3>
                 </div>
                 <div className="flex-1 p-8 flex flex-col items-center overflow-auto">
                   <div className="w-full max-w-2xl flex flex-col gap-3 relative">
                     {/* Waterfall Steps */}
                     {[
-                      "税费与信托服务费 (Taxes & Fees)",
-                      "优先A级利息 (Senior A Interest)",
-                      "优先A级本金 (Senior A Principal)",
-                      "夹层利息 (Mezzanine Interest)",
-                      "夹层本金 (Mezzanine Principal)",
-                      "劣后收益 (Junior Residual)",
+                      "税费与信托服务费",
+                      "优先A级利息",
+                      "优先A级本金",
+                      "夹层利息",
+                      "夹层本金",
+                      "劣后收益",
                     ].map((step, idx) => (
                       <div key={idx} className="flex">
                         <div className="w-16 flex flex-col items-center shrink-0">
@@ -358,7 +358,7 @@ export function DealWorkspace() {
             <div className="p-4 border-b border-border/40 flex items-center justify-between bg-muted/10">
               <h3 className="font-semibold text-foreground flex items-center gap-2">
                 <Activity className="w-4 h-4 text-primary" />
-                全套现金流瀑布模拟 (Simulation)
+                全套现金流瀑布模拟
               </h3>
               <button onClick={() => setShowSimulation(false)} className="text-muted-foreground hover:text-foreground p-1 rounded-md hover:bg-muted transition-colors">
                 <X className="w-4 h-4" />
@@ -386,7 +386,7 @@ export function DealWorkspace() {
                     </div>
                     <div className="space-y-4 font-mono text-sm">
                        <div className="flex items-center justify-between border-b border-border/50 pb-2">
-                          <span className="text-muted-foreground">优先A级 违约倍数 (Default Mlt.)</span>
+                          <span className="text-muted-foreground">优先A级 违约倍数</span>
                           <span className="text-emerald-600 font-bold">5.2x</span>
                        </div>
                        <div className="flex items-center justify-between border-b border-border/50 pb-2">

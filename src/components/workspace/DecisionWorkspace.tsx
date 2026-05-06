@@ -34,6 +34,7 @@ import { DataMappingPanel } from "./tabs/DataMappingPanel";
 import { ParameterPanel } from "./tabs/ParameterPanel";
 import { PortfolioBuilder } from "./tabs/PortfolioBuilder";
 import { ExplainabilityPanel } from "./tabs/ExplainabilityPanel";
+import { ComparisonPanel } from "./tabs/ComparisonPanel";
 
 interface Props {
   asset: Asset | null;
@@ -43,7 +44,7 @@ export function DecisionWorkspace({ asset }: Props) {
   const {
     strategies,
     selectedStrategyId,
-    setSelectedStrategyId,
+    setSelectedStrategy,
     loadAssetData,
     recalculate,
     loading,
@@ -84,55 +85,61 @@ export function DecisionWorkspace({ asset }: Props) {
             <TabsList className="bg-transparent h-10 p-0 gap-8">
               <TabsTrigger
                 value="overview"
-                className="text-sm font-medium data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:text-primary border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-0 pb-2 focus-visible:ring-0"
+                className="text-sm font-bold data-[state=active]:bg-white data-[state=active]:shadow-sm data-[state=active]:text-primary border border-transparent rounded-full px-5 py-2 focus-visible:ring-0 transition-all text-muted-foreground hover:bg-white/40"
               >
-                概览 (Overview & Quality)
+                数据质量概览
               </TabsTrigger>
               <TabsTrigger
                 value="mapping"
-                className="text-sm font-medium data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:text-primary border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-0 pb-2 focus-visible:ring-0"
+                className="text-sm font-bold data-[state=active]:bg-white data-[state=active]:shadow-sm data-[state=active]:text-primary border border-transparent rounded-full px-5 py-2 focus-visible:ring-0 transition-all text-muted-foreground hover:bg-white/40"
               >
-                数据映射 (Data Mapping)
+                数据映射
               </TabsTrigger>
               <TabsTrigger
                 value="valuation"
-                className="text-sm font-medium data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:text-primary border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-0 pb-2 focus-visible:ring-0"
+                className="text-sm font-bold data-[state=active]:bg-white data-[state=active]:shadow-sm data-[state=active]:text-primary border border-transparent rounded-full px-5 py-2 focus-visible:ring-0 transition-all text-muted-foreground hover:bg-white/40"
               >
-                估值与现金流 (Valuation & Cashflow)
+                估值与现金流
               </TabsTrigger>
               <TabsTrigger
                 value="strategies"
-                className="text-sm font-medium data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:text-primary border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-0 pb-2 focus-visible:ring-0"
+                className="text-sm font-bold data-[state=active]:bg-white data-[state=active]:shadow-sm data-[state=active]:text-primary border border-transparent rounded-full px-5 py-2 focus-visible:ring-0 transition-all text-muted-foreground hover:bg-white/40"
               >
-                策略 (Strategies)
+                策略分析
               </TabsTrigger>
               <TabsTrigger
                 value="audit"
-                className="text-sm font-medium data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:text-primary border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-0 pb-2 focus-visible:ring-0"
+                className="text-sm font-bold data-[state=active]:bg-white data-[state=active]:shadow-sm data-[state=active]:text-primary border border-transparent rounded-full px-5 py-2 focus-visible:ring-0 transition-all text-muted-foreground hover:bg-white/40 whitespace-nowrap"
               >
-                审计溯源 (Audit)
+                审计溯源
+              </TabsTrigger>
+              <TabsTrigger
+                value="comparison"
+                className="text-sm font-bold data-[state=active]:bg-white data-[state=active]:shadow-sm data-[state=active]:text-primary border border-transparent rounded-full px-5 py-2 focus-visible:ring-0 transition-all text-muted-foreground hover:bg-white/40 whitespace-nowrap"
+              >
+                比对分析
               </TabsTrigger>
             </TabsList>
           </div>
 
-          <div className="flex-1 overflow-y-auto overflow-x-hidden p-6">
+          <div className="flex-1 overflow-y-auto overflow-x-hidden p-8">
             <TabsContent
               value="overview"
               className="flex-1 min-h-full m-0 focus-visible:outline-none"
             >
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 min-h-full">
-                <div className="rounded-2xl border border-border/40 bg-card p-6 shadow-sm flex flex-col">
-                  <h3 className="text-lg font-semibold mb-4">数据质量评估</h3>
-                  <div className="flex-1 flex flex-col justify-center gap-6">
-                    <div className="flex items-center gap-4">
-                      <div className="text-4xl font-serif text-primary">
+                <div className="rounded-[32px] border-none bg-white p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col transition-all hover:shadow-[0_8px_40px_rgb(0,0,0,0.08)]">
+                  <h3 className="text-xl font-bold mb-6">数据质量评估</h3>
+                  <div className="flex-1 flex flex-col justify-center gap-8">
+                    <div className="flex items-center gap-6">
+                      <div className="text-5xl font-sans font-black text-primary drop-shadow-sm">
                         85
-                        <span className="text-lg text-muted-foreground ml-1">
+                        <span className="text-xl text-muted-foreground ml-1 font-semibold">
                           /100
                         </span>
                       </div>
-                      <div className="flex flex-col">
-                        <span className="text-sm font-semibold text-foreground/90">
+                      <div className="flex flex-col gap-1.5">
+                        <span className="text-base font-bold text-foreground">
                           数据完备性良好
                         </span>
                         <span className="text-xs text-muted-foreground">
@@ -141,55 +148,55 @@ export function DecisionWorkspace({ asset }: Props) {
                       </div>
                     </div>
                     <div className="space-y-4">
-                      <div className="flex flex-col gap-1.5">
-                        <div className="flex justify-between items-center text-xs">
-                          <span className="text-muted-foreground flex items-center gap-1.5">
-                            <ShieldAlert className="w-3.5 h-3.5 text-amber-500" />{" "}
-                            缺失字段:{" "}
-                            <code className="font-mono bg-muted/50 px-1 rounded">
-                              cashflow_schedule_original
+                      <div className="flex flex-col gap-3">
+                        <div className="flex justify-between items-center text-sm">
+                          <span className="text-foreground/80 font-medium flex items-center gap-2">
+                            <ShieldAlert className="w-4 h-4 text-primary" />
+                            缺失字段:
+                            <code className="font-mono bg-black/5 px-2 py-0.5 rounded-md text-xs font-bold text-black/70">
+                              原版现金流时间表
                             </code>
                           </span>
                         </div>
-                        <div className="flex justify-between items-center text-xs">
-                          <span className="text-muted-foreground flex items-center gap-1.5">
-                            <ShieldAlert className="w-3.5 h-3.5 text-amber-500" />{" "}
-                            缺失字段:{" "}
-                            <code className="font-mono bg-muted/50 px-1 rounded">
-                              debtor_latest_financials
+                        <div className="flex justify-between items-center text-sm">
+                          <span className="text-foreground/80 font-medium flex items-center gap-2">
+                            <ShieldAlert className="w-4 h-4 text-primary" />
+                            缺失字段:
+                            <code className="font-mono bg-black/5 px-2 py-0.5 rounded-md text-xs font-bold text-black/70">
+                              债务人最新财务数据
                             </code>
                           </span>
                         </div>
                       </div>
-                      <button className="text-xs w-full py-2 bg-primary/10 text-primary font-medium rounded-lg hover:bg-primary/20 transition-colors">
-                        查看数据映射引擎 (Data Mapping)
+                      <button className="text-sm mt-4 w-full py-3 bg-gradient-to-r from-primary to-orange-400 text-white font-bold rounded-2xl hover:opacity-90 shadow-md shadow-primary/20 transition-all">
+                        查看数据映射引擎
                       </button>
                     </div>
                   </div>
                 </div>
-                <div className="rounded-2xl border border-border/40 bg-card p-6 shadow-sm flex flex-col">
-                  <h3 className="text-lg font-semibold mb-4 text-foreground/90">
+                <div className="rounded-[32px] border-none bg-white p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex flex-col transition-all hover:shadow-[0_8px_40px_rgb(0,0,0,0.08)]">
+                  <h3 className="text-xl font-bold mb-4 text-foreground">
                     手动修正与对齐
                   </h3>
                   <div className="flex-1 flex flex-col justify-center">
-                    <p className="text-sm text-muted-foreground mb-6">
+                    <p className="text-[13px] font-medium text-muted-foreground mb-8">
                       如数据来源存在异常（如OCR识别错误或结构化解析失败），可在此进行强制修正。
                     </p>
 
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between p-3 border border-border/40 rounded-xl bg-muted/20">
-                        <span className="text-sm font-medium">
-                          调整本金 (Principal)
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between p-4 border border-black/5 rounded-2xl bg-black/[0.02]">
+                        <span className="text-sm font-bold text-foreground/80">
+                          调整本金
                         </span>
-                        <button className="text-xs font-semibold px-3 py-1.5 bg-background shadow-sm border border-border/50 rounded-lg hover:bg-muted transition-colors text-foreground/80">
+                        <button className="text-xs font-bold px-4 py-2 bg-white shadow-sm border border-black/5 rounded-xl hover:bg-black/5 transition-all text-foreground">
                           修正
                         </button>
                       </div>
-                      <div className="flex items-center justify-between p-3 border border-border/40 rounded-xl bg-muted/20">
-                        <span className="text-sm font-medium">
+                      <div className="flex items-center justify-between p-4 border border-black/5 rounded-2xl bg-black/[0.02]">
+                        <span className="text-sm font-bold text-foreground/80">
                           手动更新现金流
                         </span>
-                        <button className="text-xs font-semibold px-3 py-1.5 bg-background shadow-sm border border-border/50 rounded-lg hover:bg-muted transition-colors text-foreground/80">
+                        <button className="text-xs font-bold px-4 py-2 bg-white shadow-sm border border-black/5 rounded-xl hover:bg-black/5 transition-all text-foreground">
                           上传 Excel
                         </button>
                       </div>
@@ -242,26 +249,26 @@ export function DecisionWorkspace({ asset }: Props) {
                       </button>
                     </div>
 
-                    <div className="rounded-2xl bg-card shadow-sm border border-border/40 overflow-hidden">
+                    <div className="rounded-[32px] bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] overflow-hidden">
                       <table className="w-full text-sm">
                         <thead>
-                          <tr className="border-b border-border bg-muted/50 text-xs text-muted-foreground">
-                            <th className="font-medium px-5 py-3 text-left">
+                          <tr className="border-b border-black/5 bg-black/[0.02] text-xs text-muted-foreground">
+                            <th className="font-bold px-6 py-4 text-left">
                               策略
                             </th>
-                            <th className="font-medium px-5 py-3 text-right">
+                            <th className="font-bold px-6 py-4 text-right">
                               IRR
                             </th>
-                            <th className="font-medium px-5 py-3 text-right">
+                            <th className="font-bold px-6 py-4 text-right">
                               NPV
                             </th>
-                            <th className="font-medium px-5 py-3 text-right">
+                            <th className="font-bold px-6 py-4 text-right">
                               风险分
                             </th>
-                            <th className="font-medium px-5 py-3 text-right">
+                            <th className="font-bold px-6 py-4 text-right">
                               周期 (月)
                             </th>
-                            <th className="font-medium px-5 py-3 text-right">
+                            <th className="font-bold px-6 py-4 text-right">
                               流动性
                             </th>
                           </tr>
@@ -273,23 +280,23 @@ export function DecisionWorkspace({ asset }: Props) {
                                 layout
                                 key={strategy.id}
                                 onClick={() =>
-                                  setSelectedStrategyId(strategy.id)
+                                  setSelectedStrategy(strategy.id)
                                 }
-                                className={`border-b border-border last:border-0 cursor-pointer transition-colors ${
+                                className={`border-b border-black/5 last:border-0 cursor-pointer transition-all ${
                                   selectedStrategyId === strategy.id
-                                    ? "bg-primary/5"
-                                    : "hover:bg-muted/50"
+                                    ? "bg-primary/5 shadow-inner"
+                                    : "hover:bg-black/[0.02]"
                                 }`}
                               >
-                                <td className="px-5 py-3 flex flex-col">
-                                  <div className="flex items-center gap-2">
-                                    <span className="font-medium text-foreground/90">
+                                <td className="px-6 py-4 flex flex-col">
+                                  <div className="flex items-center gap-3">
+                                    <span className="font-bold text-foreground">
                                       {strategy.name}
                                     </span>
                                     {strategy.recommended && (
                                       <Badge
                                         variant="secondary"
-                                        className="text-[9px] bg-primary/10 text-primary border-transparent px-1.5 py-0 h-4"
+                                        className="text-[10px] bg-primary text-white border-transparent px-2 py-0.5"
                                       >
                                         推荐
                                       </Badge>
@@ -297,28 +304,28 @@ export function DecisionWorkspace({ asset }: Props) {
                                   </div>
                                 </td>
                                 <td
-                                  className={`px-5 py-3 text-right font-mono ${strategy.irr > 15 || strategy.irr < 0 ? "text-destructive" : "text-primary"}`}
+                                  className={`px-6 py-4 text-right font-mono font-bold ${strategy.irr > 15 || strategy.irr < 0 ? "text-[#ef4444]" : "text-primary"}`}
                                 >
                                   {strategy.irr.toFixed(1)}%
                                 </td>
-                                <td className="px-5 py-3 text-right font-mono text-muted-foreground">
+                                <td className="px-6 py-4 text-right font-mono font-bold text-foreground/80 whitespace-nowrap">
                                   {formatCurrency(strategy.npv)}
                                 </td>
-                                <td className="px-5 py-3 flex justify-end">
-                                  <div className="flex items-center gap-2 w-24">
+                                <td className="px-6 py-4 flex justify-end">
+                                  <div className="flex items-center gap-3 w-28">
                                     <Progress
                                       value={strategy.risk}
-                                      className={`h-1.5 bg-muted ${strategy.risk > 80 ? "[&>div]:bg-destructive" : "[&>div]:bg-primary"}`}
+                                      className={`h-2 bg-black/5 ${strategy.risk > 80 ? "[&>div]:bg-[#ef4444]" : "[&>div]:bg-primary"}`}
                                     />
-                                    <span className="text-xs font-mono text-muted-foreground w-6 text-right">
+                                    <span className="text-xs font-mono font-bold text-muted-foreground w-8 text-right">
                                       {strategy.risk}
                                     </span>
                                   </div>
                                 </td>
-                                <td className="px-5 py-3 text-right font-mono text-muted-foreground">
+                                <td className="px-6 py-4 text-right font-mono font-medium text-foreground/70">
                                   {strategy.duration}
                                 </td>
-                                <td className="px-5 py-3 text-right font-mono text-muted-foreground">
+                                <td className="px-6 py-4 text-right font-mono font-medium text-foreground/70">
                                   {strategy.liquidity}
                                 </td>
                               </motion.tr>
@@ -333,38 +340,38 @@ export function DecisionWorkspace({ asset }: Props) {
                   <div className="flex flex-col gap-4 flex-1 min-h-[300px]">
                     <div className="flex items-center justify-between">
                       <div>
-                        <h3 className="text-lg font-semibold tracking-tight text-foreground/90">
+                        <h3 className="text-lg font-bold tracking-tight text-foreground">
                           现金流模型
                         </h3>
                       </div>
                     </div>
-                    <div className="rounded-2xl bg-card shadow-sm border border-border/40 flex-1 flex flex-col overflow-hidden">
+                    <div className="rounded-[32px] bg-white shadow-[0_8px_30px_rgb(0,0,0,0.04)] flex-1 flex flex-col overflow-hidden">
                       <Tabs
                         defaultValue="cashflow"
                         className="flex-1 flex flex-col"
                       >
-                        <div className="border-b border-border/40 px-6 py-2 bg-muted/10 shrink-0">
-                          <TabsList className="bg-transparent h-8 p-0 gap-4">
+                        <div className="border-b border-black/5 px-8 pt-4 pb-0 bg-transparent shrink-0">
+                          <TabsList className="bg-transparent h-auto p-0 gap-8">
                             <TabsTrigger
                               value="cashflow"
-                              className="text-xs data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:text-primary border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-0 pb-1.5 focus-visible:ring-0"
+                              className="text-sm font-bold data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:text-primary border-b-[3px] border-transparent data-[state=active]:border-primary rounded-none px-0 pb-3 focus-visible:ring-0 text-muted-foreground hover:text-foreground"
                             >
                               现金流预测
                             </TabsTrigger>
                             <TabsTrigger
                               value="sensitivity"
-                              className="text-xs data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:text-primary border-b-2 border-transparent data-[state=active]:border-primary rounded-none px-0 pb-1.5 focus-visible:ring-0"
+                              className="text-sm font-bold data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:text-primary border-b-[3px] border-transparent data-[state=active]:border-primary rounded-none px-0 pb-3 focus-visible:ring-0 text-muted-foreground hover:text-foreground"
                             >
                               敏感性图谱
                             </TabsTrigger>
                           </TabsList>
                         </div>
-                        <div className="p-6 flex-1 relative min-h-0">
+                        <div className="p-8 flex-1 relative min-h-0 bg-transparent">
                           <TabsContent
                             value="cashflow"
                             className="m-0 h-full focus-visible:outline-none"
                           >
-                            <div className="h-full w-full rounded-xl flex items-center justify-center border border-border/30 bg-[#FAFAFA] p-6 relative">
+                            <div className="h-full w-full rounded-[24px] flex items-center justify-center bg-black/[0.02] p-8 relative">
                               {loading && (
                                 <div className="absolute inset-0 z-10 bg-background/50 backdrop-blur-sm flex items-center justify-center">
                                   <Cpu className="w-6 h-6 animate-spin text-primary" />
@@ -450,13 +457,15 @@ export function DecisionWorkspace({ asset }: Props) {
                                   />
                                   <Bar
                                     dataKey="incoming"
-                                    fill="#3b82f6"
+                                    fill="rgba(59, 130, 246, 0.85)"
                                     radius={[4, 4, 0, 0]}
+                                    isAnimationActive={false}
                                   />
                                   <Bar
                                     dataKey="outgoing"
-                                    fill="#ef4444"
+                                    fill="rgba(239, 68, 68, 0.85)"
                                     radius={[0, 0, 4, 4]}
+                                    isAnimationActive={false}
                                   />
                                   <ReferenceLine y={0} stroke="#00000015" />
                                 </BarChart>
@@ -467,7 +476,7 @@ export function DecisionWorkspace({ asset }: Props) {
                             value="sensitivity"
                             className="m-0 h-full focus-visible:outline-none"
                           >
-                            <div className="h-full w-full rounded-xl flex items-center justify-center border border-border/30 bg-[#FAFAFA] p-6 relative">
+                            <div className="h-full w-full rounded-[24px] flex items-center justify-center bg-black/[0.02] p-8 relative">
                               {loading && (
                                 <div className="absolute inset-0 z-10 bg-background/50 backdrop-blur-sm flex items-center justify-center">
                                   <Cpu className="w-6 h-6 animate-spin text-primary" />
@@ -478,7 +487,7 @@ export function DecisionWorkspace({ asset }: Props) {
                                   data={[
                                     { factor: "回收率 -10%", npvChange: -15 },
                                     { factor: "回收率 -5%", npvChange: -8 },
-                                    { factor: "基准 (Base)", npvChange: 0 },
+                                    { factor: "基准", npvChange: 0 },
                                     { factor: "回收率 +5%", npvChange: 7 },
                                     { factor: "回收率 +10%", npvChange: 14 },
                                   ]}
@@ -489,15 +498,15 @@ export function DecisionWorkspace({ asset }: Props) {
                                   <XAxis type="number" stroke="#00000050" fontSize={10} tickLine={false} axisLine={false} tickFormatter={(val) => `${val}%`} />
                                   <YAxis dataKey="factor" type="category" stroke="#00000050" fontSize={10} tickLine={false} axisLine={false} width={80} />
                                   <RechartsTooltip cursor={{ fill: "#00000005" }} contentStyle={{ backgroundColor: "#fff", border: "1px solid #e5e7eb", fontSize: "12px", color: "#1f2937" }} formatter={(value: number) => [`${value}%`, "NPV 变动"]} />
-                                  <Bar dataKey="npvChange" radius={[0, 4, 4, 0]}>
+                                  <Bar dataKey="npvChange" radius={[0, 4, 4, 0]} isAnimationActive={false}>
                                     {[
                                       { factor: "回收率 -10%", npvChange: -15 },
                                       { factor: "回收率 -5%", npvChange: -8 },
-                                      { factor: "基准 (Base)", npvChange: 0 },
+                                      { factor: "基准", npvChange: 0 },
                                       { factor: "回收率 +5%", npvChange: 7 },
                                       { factor: "回收率 +10%", npvChange: 14 },
                                     ].map((entry, index) => (
-                                      <Cell key={`cell-${index}`} fill={entry.npvChange < 0 ? "#ef4444" : "#3b82f6"} />
+                                      <Cell key={`cell-${index}`} fill={entry.npvChange < 0 ? "rgba(239, 68, 68, 0.85)" : "rgba(59, 130, 246, 0.85)"} />
                                     ))}
                                   </Bar>
                                   <ReferenceLine x={0} stroke="#00000015" />
@@ -528,6 +537,14 @@ export function DecisionWorkspace({ asset }: Props) {
             >
               <div className="max-w-4xl mx-auto min-h-[600px] pb-4">
                 <ExplainabilityPanel />
+              </div>
+            </TabsContent>
+            <TabsContent
+              value="comparison"
+              className="flex-1 min-h-full m-0 focus-visible:outline-none bg-muted/10"
+            >
+              <div className="h-full">
+                <ComparisonPanel asset={asset} />
               </div>
             </TabsContent>
           </div>
